@@ -24,6 +24,12 @@
                             </div>
                         </form>
                     </div>
+                @if(Session::has('mensaje'))
+                    <div class="alert alert-info alert-dismissible fade show mt-4 d-flex justify-content-between" role="alert">
+                        {{Session::get('mensaje')}}
+                        <button class="btn-close" type="button" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif 
                 <div class="table-responsive mt-3">
                     <table class="table table-bordered">
                       <thead>
