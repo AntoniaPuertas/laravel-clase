@@ -43,7 +43,16 @@
                             </tr>
                         @else 
                             @foreach($registros as $registro)
-                                <td>Botones</td>
+                                <tr>
+                                <td>
+                                    <button 
+                                        class="btn btn-danger btn-sm"
+                                        data-bs-toggle='modal'
+                                        data-bs-target="#modal-eliminar-{{ $registro->id }}"
+                                        >
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>
+                                </td>
                                 <td>{{ $registro->id }}</td>
                                 <td>{{ $registro->name }}</td>
                                 <td>{{ $registro->email }}</td>
@@ -55,6 +64,8 @@
                                         {{ $registro->activo ? 'Activo' : 'Inactivo'}}
                                     </span>
                                 </td>
+                                </tr>
+                                @include('usuario.delete')
                             @endforeach
                         @endif
                        
@@ -65,13 +76,7 @@
                   </div>
                   <!-- /.card-body -->
                   <div class="card-footer clearfix">
-                    <ul class="pagination pagination-sm m-0 float-end">
-                      <li class="page-item"><a class="page-link" href="#">&laquo;</a></li>
-                      <li class="page-item"><a class="page-link" href="#">1</a></li>
-                      <li class="page-item"><a class="page-link" href="#">2</a></li>
-                      <li class="page-item"><a class="page-link" href="#">3</a></li>
-                      <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
-                    </ul>
+                    {{ $registros->appends(['texto' => $texto ])}}
                   </div>
                 </div>
               </div>
@@ -82,3 +87,9 @@
           <!--end::Container-->
         </div>
 @endsection
+@push('scripts')
+    <script>
+        document.getElementById('menuSeguridad').classList.add('menu-open')
+        document.getElementById('itemUsuarios').classList.add('active')
+    </script>
+@endpush

@@ -14,10 +14,10 @@ class UserController extends Controller
     {
         $texto = $request->input('texto');
 
-        $registros = User::where('name', 'like', '%{$texto}%')
-                            ->orwhere('email', 'like', '%{$texto}%')
+        $registros = User::where('name', 'like', "%{$texto}%")
+                            ->orWhere('email', 'like', "%{$texto}%")
                             ->orderBy('id', 'desc')
-                            ->paginate(2);
+                            ->paginate(5);
         return view('usuario.index', compact('registros','texto'));
     }
 
@@ -64,8 +64,11 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy($id)
     {
-        //
+        $registro = User::findOrFail($id);
+        $registro->delete();
+
+        return redirect()->route('usuarios.index')->with('mensaje', $registro->name . ' eliminado correctamente.');
     }
 }

@@ -142,7 +142,7 @@
     </script>
     <!--end::OverlayScrollbars Configure-->
     <!--end::Script-->
-    @stack('script')
+    @stack('scripts')
   </body>
   <!--end::Body-->
 </html>
