@@ -1,59 +1,164 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Gestión de Usuarios
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web desarrollada con Laravel 11 para la gestión completa de usuarios.
 
-## About Laravel
+## Requisitos Previos
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.2 o superior
+- Composer
+- Node.js y npm
+- Base de datos (MySQL, PostgreSQL, SQLite, etc.)
+- GIT (opcional)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Instalación
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Paso 1: Instalar dependencias de PHP
+```bash
+composer install
+```
 
-## Learning Laravel
+### Paso 2: Instalar dependencias de Node.js
+```bash
+npm install
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Paso 3: Configurar variables de entorno
+```bash
+cp .env.example .env
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Luego edita el archivo `.env` y configura tu base de datos:
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel_usuarios
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Laravel Sponsors
+### Paso 4: Generar clave de la aplicación
+```bash
+php artisan key:generate
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Paso 5: Crear las tablas en la base de datos
+```bash
+php artisan migrate
+```
 
-### Premium Partners
+### Paso 6: (Opcional) Poblar con datos de prueba
+```bash
+php artisan db:seed
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Inicio del Servidor
 
-## Contributing
+### Opción 1: Servidor de desarrollo de Laravel
+```bash
+php artisan serve
+```
+La aplicación estará disponible en: `http://localhost:8000`
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Opción 2: Con Live Reload (en otra terminal)
+```bash
+npm run dev
+```
 
-## Code of Conduct
+## Rutas Disponibles
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+El proyecto incluye un sistema CRUD completo de usuarios con las siguientes rutas:
 
-## Security Vulnerabilities
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/usuarios` | Listar todos los usuarios |
+| GET | `/usuarios/create` | Formulario para crear usuario |
+| POST | `/usuarios` | Guardar nuevo usuario |
+| GET | `/usuarios/{id}` | Ver detalles de un usuario |
+| GET | `/usuarios/{id}/edit` | Formulario para editar usuario |
+| PUT/PATCH | `/usuarios/{id}` | Actualizar usuario |
+| DELETE | `/usuarios/{id}` | Eliminar usuario |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Ver todas las rutas
+```bash
+php artisan route:list
+```
 
-## License
+## Estructura del Proyecto
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+app/
+├── Http/
+│   ├── Controllers/     # Controladores
+│   └── Requests/        # Form Requests (validación)
+├── Models/              # Modelos Eloquent
+└── Providers/           # Service Providers
+
+database/
+├── migrations/          # Migraciones de BD
+├── seeders/             # Seeders (datos de prueba)
+└── factories/           # Factories (generadores de datos)
+
+resources/
+├── css/                 # Estilos CSS
+├── js/                  # Scripts JavaScript
+└── views/               # Vistas Blade
+
+routes/
+├── web.php              # Rutas web
+└── console.php          # Comandos personalizados
+```
+
+## Comandos Útiles
+
+```bash
+# Ver todas las rutas
+php artisan route:list
+
+# Crear una migración nueva
+php artisan make:migration nombre_migracion
+
+# Crear un controlador
+php artisan make:controller NombreController
+
+# Crear un modelo
+php artisan make:model NombreModelo
+
+# Ejecutar migraciones pendientes
+php artisan migrate
+
+# Revertir última migración
+php artisan migrate:rollback
+
+# Revertir todas las migraciones
+php artisan migrate:reset
+
+# Revertir y ejecutar todas las migraciones
+php artisan migrate:refresh
+
+# Ejecutar tests
+php artisan test
+
+# Limpiar cache
+php artisan cache:clear
+php artisan config:clear
+```
+
+## Apagar el Servidor
+
+Para detener el servidor de desarrollo, presiona:
+```
+Ctrl + C
+```
+
+## Desarrollo
+
+Este proyecto está configurado con:
+- **Backend**: Laravel 11
+- **Frontend**: Vite + JavaScript
+- **Estilos**: AdminLTE 3 CSS Framework
+- **Testing**: Pest PHP
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia MIT.
